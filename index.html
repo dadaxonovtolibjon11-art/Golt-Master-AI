@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MT5 Smart Trader</title>
+<style>
+body {
+  margin: 0;
+  background: #101827;
+  color: white;
+  font-family: Arial, sans-serif;
+  padding: 20px;
+}
+h1 {color: #00d4a0;}
+.card {
+  background: #1d2a3d;
+  padding: 18px;
+  border-radius: 12px;
+  margin-bottom: 15px;
+}
+button, select {
+  width: 100%;
+  padding: 14px;
+  margin-top: 10px;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+}
+button {
+  background: #00c995;
+  color: #071b19;
+  font-weight: bold;
+}
+.status {color: #00d4a0;}
+</style>
+</head>
+<body>
+
+<h1>MT5 SMART TRADER</h1>
+<p>Professional Trading Assistant</p>
+
+<div class="card">
+<h3>Hisob turini tanlang</h3>
+<select id="account">
+<option value="demo">DEMO hisob</option>
+<option value="real">REAL hisob</option>
+</select>
+</div>
+
+<div class="card">
+<h3>Bozor</h3>
+<select id="symbol">
+<option value="XAUUSD">GOLD (XAUUSD)</option>
+<option value="EURUSD">EURUSD</option>
+</select>
+</div>
+
+<div class="card">
+<h3>Strategiya</h3>
+<p>EMA 50 + EMA 200</p>
+<p>Trend tahlili va signal</p>
+</div>
+
+<div class="card">
+<h3>Bot holati</h3>
+<p class="status" id="status">Hozircha ulanmagan</p>
+<button onclick="connectBot()">Ulanishni boshlash</button>
+</div>
+
+<div class="card">
+<h3>Hisob ma'lumotlari</h3>
+<p>Hisob: <span id="type">DEMO</span></p>
+<p>Bozor: <span id="market">XAUUSD</span></p>
+</div>
+
+<script>
+function connectBot() {
+  let account = document.getElementById("account").value;
+  let symbol = document.getElementById("symbol").value;
+
+  document.getElementById("type").innerText =
+    account.toUpperCase();
+
+  document.getElementById("market").innerText = symbol;
+
+  document.getElementById("status").innerText =
+    "Serverga ulanish kutilmoqda...";
+}
+</script>
+
+</body>
+</html>
